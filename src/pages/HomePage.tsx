@@ -1,32 +1,24 @@
 import React from "react";
 import { siteConfig } from "../config/site.js";
 import { SalesTeamSearch } from "../components/SalesTeamSearch.js";
+import { SiteHeader } from "../ui/SiteHeader.js";
+import { SiteFooter } from "../ui/SiteFooter.js";
 
-const navItems = [
-  ["Used Engines", "/used-engines/"],
-  ["Used Transmissions", "/used-transmissions/"],
-  ["Used ABS Modules", "/used-abs-modules/"],
-  ["Find Your Sales Team", "#find-sales-team"]
-] as const;
+const homeNav = [
+  { label: "Used Engines", href: "/used-engines/" },
+  { label: "Used Transmissions", href: "/used-transmissions/" },
+  { label: "Used ABS Modules", href: "/used-abs-modules/" },
+  { label: "Find Your Sales Team", href: "#find-sales-team" }
+];
 
 export function HomePage() {
   return (
     <>
-      <header className="site-header">
-        <div className="container header-inner">
-          <a className="brand" href="/" aria-label="Big Sky Salvage home">
-            <span className="brand-mark">BSS</span>
-            <span className="brand-copy"><strong>BIG SKY</strong><span>SALVAGE</span></span>
-          </a>
-          <nav className="desktop-nav" aria-label="Primary navigation">
-            {navItems.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
-          </nav>
-          <div className="header-actions">
-            <a className="btn btn-secondary" href="#find-sales-team">Find Your Sales Team</a>
-            <a className="btn btn-primary" href="#quote">Request a Quote</a>
-          </div>
-        </div>
-      </header>
+      <SiteHeader
+        nav={homeNav}
+        secondaryCta={{ label: "Find Your Sales Team", href: "#find-sales-team" }}
+        primaryCta={{ label: "Request a Quote", href: "#quote" }}
+      />
 
       <main>
         <section className="hero home-hero">
@@ -81,9 +73,9 @@ export function HomePage() {
 
         <section className="service-strip">
           <div className="container service-grid media-service-grid">
-            <article><img className="service-photo" src="/assets/engine-bigsky.webp" alt="Used engine available through Big Sky Salvage" loading="lazy"/><strong>Used Engines</strong><span>Vehicle-specific engine sourcing and fitment support.</span><a href="/used-engines/">Explore engines →</a></article>
-            <article><img className="service-photo" src="/assets/transmission-bigsky.webp" alt="Used transmission available through Big Sky Salvage" loading="lazy"/><strong>Used Transmissions</strong><span>Automatic, manual, and applicable transmission options.</span><a href="/used-transmissions/">Explore transmissions →</a></article>
-            <article><img className="service-photo" src="/assets/hero.webp" alt="Big Sky Salvage facility" loading="lazy"/><strong>Big Sky Salvage</strong><span>One Big Sky brand with dedicated sales teams and customer support.</span><a href="/about/">About Big Sky →</a></article>
+            <article><img className="service-photo" src="/assets/engine-bigsky.webp" alt="Used engine available through Big Sky Salvage" loading="lazy" decoding="async"/><strong>Used Engines</strong><span>Vehicle-specific engine sourcing and fitment support.</span><a href="/used-engines/">Explore engines →</a></article>
+            <article><img className="service-photo" src="/assets/transmission-bigsky.webp" alt="Used transmission available through Big Sky Salvage" loading="lazy" decoding="async"/><strong>Used Transmissions</strong><span>Automatic, manual, and applicable transmission options.</span><a href="/used-transmissions/">Explore transmissions →</a></article>
+            <article><img className="service-photo" src="/assets/hero.webp" alt="Big Sky Salvage facility" loading="lazy" decoding="async"/><strong>Big Sky Salvage</strong><span>One Big Sky brand with dedicated sales teams and customer support.</span><a href="/about/">About Big Sky →</a></article>
           </div>
         </section>
 
@@ -115,15 +107,7 @@ export function HomePage() {
         </section>
       </main>
 
-      <footer className="site-footer">
-        <div className="container footer-grid">
-          <div><img className="footer-logo" src="/assets/logo.webp" alt="Big Sky Salvage"/><p>Used auto parts sourcing with fitment support and nationwide shipping options.</p></div>
-          <div><strong>Parts</strong><a href="/used-engines/">Used Engines</a><a href="/used-transmissions/">Used Transmissions</a><a href="/used-abs-modules/">Used ABS Modules</a><a href="/used-parts/">Recently Sold / Used Parts</a></div>
-          <div><strong>Customer Support</strong><a href="#find-sales-team">Find Your Sales Team</a><a href="/contact/">Contact</a><a href="/shipping-policy/">Shipping Policy</a><a href="/warranty-terms-and-conditions/">Warranty & Terms</a></div>
-          <div><strong>Business</strong><span>{siteConfig.registeredAddress.street}</span><span>{siteConfig.registeredAddress.city}, {siteConfig.registeredAddress.state} {siteConfig.registeredAddress.postalCode}</span><a href="/privacy-policy/">Privacy Policy</a></div>
-        </div>
-        <div className="container footer-bottom"><span>© 2026 Big Sky Salvage LLC</span><span>Powered by My Safari Apps LLC</span></div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
