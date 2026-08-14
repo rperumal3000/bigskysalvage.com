@@ -1,4 +1,5 @@
 import React from "react";
+import { LeadForm } from "../components/LeadForm.js";
 import { salesTeams } from "../config/salesTeams.js";
 import { SiteHeader } from "../ui/SiteHeader.js";
 import { SiteFooter } from "../ui/SiteFooter.js";
@@ -13,23 +14,38 @@ export function Team003Page(){
       nav={[
         {label:"Home",href:"/"},
         {label:"Sales Teams",href:"/sales/"},
+        {label:"Get a Quote",href:"#quote"},
         {label:"Contact",href:"/contact/"}
       ]}
-      primaryCta={{label:"Call Team 003",href:tel(team.tollFree)}}
+      secondaryCta={{label:"Call Team 003",href:tel(team.tollFree)}}
+      primaryCta={{label:"Get a Quote",href:"#quote"}}
     />
 
     <main>
       <PageHero
         eyebrow="Big Sky Salvage • Sales Team 003"
         title="Contact Sales Team 003"
-        description="This page helps existing and returning Big Sky Salvage customers identify and reach Sales Team 003 directly."
-        primaryCta={{label:`Call ${team.tollFree}`,href:tel(team.tollFree)}}
-        secondaryCta={{label:"Find Another Sales Team",href:"/sales/"}}
+        description="Existing and returning Big Sky Salvage customers can reach Sales Team 003 directly, and new requests submitted here remain attributed to Team 003."
+        primaryCta={{label:"Get a Quote",href:"#quote"}}
+        secondaryCta={{label:`Call ${team.tollFree}`,href:tel(team.tollFree)}}
       >
         <div className="directory-notice"><strong>Team toll-free number</strong><span>Call {team.tollFree} and enter your representative's extension when prompted.</span></div>
       </PageHero>
 
-      <section className="section">
+      <section className="section" id="quote">
+        <div className="container narrow">
+          <LeadForm
+            salesTeamId="team-003"
+            source="sales_team_page"
+            formName="team_003_quote"
+            formType="quote_request"
+            heading="Request a part through Team 003"
+            subheading="Choose your vehicle and part to see market guidance, estimated availability, and part locations before submitting."
+          />
+        </div>
+      </section>
+
+      <section className="section soft">
         <div className="container narrow">
           <div className="centered">
             <span className="eyebrow dark">Your Team Contact</span>
@@ -48,7 +64,7 @@ export function Team003Page(){
         </div>
       </section>
 
-      <section className="section soft">
+      <section className="section">
         <div className="container narrow centered">
           <span className="eyebrow dark">Need Another Team?</span>
           <h2>Find the Big Sky team you worked with</h2>
