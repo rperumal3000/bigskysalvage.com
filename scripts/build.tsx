@@ -40,6 +40,7 @@ function documentTemplate(body:string){
 <meta property="og:description" content="Used auto parts sourcing with fitment support and nationwide shipping options.">
 <meta property="og:url" content="${siteConfig.domain}/">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/team-search.css">
 <script type="application/ld+json">${JSON.stringify(structuredData)}</script>
 </head>
 <body>${body}<script src="/site.js" defer></script></body>
@@ -51,6 +52,7 @@ async function build(){
   const body=renderToStaticMarkup(<HomePage/>);
   await writeFile("dist/index.html",documentTemplate(body),"utf8");
   await cp("public/styles.css","dist/styles.css");
+  await cp("public/team-search.css","dist/team-search.css");
   await cp("public/site.js","dist/site.js");
   console.log("Built Page 1: /");
 }
