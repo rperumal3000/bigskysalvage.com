@@ -55,13 +55,17 @@ The existing prototype behavior that generates availability and location-count g
 
 The result panel should remain conversion-oriented and may use urgency messaging such as inventory changing quickly, while clearly distinguishing estimated availability from confirmed availability.
 
-## 4. Initial pricing catalog table
+## 4. Two separate pricing tables
 
-The existing full-parts catalog and configured market price ranges are seed/initial values and must be stored in PostgreSQL rather than hardcoded in the public page.
+Big Sky Salvage uses two distinct pricing datasets with different purposes. They must not be merged.
 
-Recommended table: `product_market_profiles`
+### A. Lead-form market range table
 
-**Pricing profile key is Make + Model + Part only. Year is intentionally excluded from this table.** The customer's Year is still captured and preserved in the lead/order/fitment workflow, but it does not expand the price-profile table. This keeps the pricing dataset compact for caching, searching, and browser bootstrap delivery.
+Purpose: fast customer-facing guidance inside the shared LeadForm.
+
+Recommended table: `lead_form_price_profiles`
+
+The lookup key is **Make + Model + Part only**. Year is intentionally excluded to keep this dataset compact for browser bootstrap caching, fast searching, and repeated client-side form changes.
 
 Core fields:
 - `id`
@@ -85,21 +89,51 @@ Core fields:
 
 Recommended unique lookup/index key: `(tenant_id, make, model, part_key)`.
 
-There are no `year_from`, `year_to`, or year-specific price-profile rows. `display_min_price` and `display_max_price` are server-maintained values used by the frontend. The frontend must not calculate long-term ranges independently.
+This is the table delivered in the lightweight lead-form bootstrap payload.
 
-## 5. Learning price range from sales
+### B. Ecommerce auto-pricing table
 
-Every completed qualifying sale updates the market profile for the sold **Make + Model + Part** combination. Vehicle Year remains part of the transaction record but is not part of the pricing-profile aggregation key.
+Purpose: year-sensitive pricing for ecommerce product/listing creation, automated pricing, checkout/product results, and related SalvagePilot commerce workflows.
 
-The price table gradually transitions from seed values to actual Big Sky transaction-derived values.
+This table **does include Year** because the ecommerce price can vary by vehicle year as well as Make + Model + Part.
+
+Recommended table: `ecommerce_auto_price_profiles`.
+
+Canonical lookup dimension:
+- `tenant_id`
+- `vehicle_year`
+- `make`
+- `model`
+- `part_key`
+
+This table remains separate from the lead-form market range table and is not sent as the complete lead-form bootstrap dataset.
+
+## 5. Order-driven pricing updates
+
+Every qualifying order updates both pricing systems according to its purpose.
+
+### Lead-form range update
+
+A qualifying order contributes its realized/approved selling price to the **Make + Model + Part** lead-form profile, regardless of Year. This gradually improves the broad customer-facing price range while keeping the table small.
 
 Recommended behavior:
-- With no qualifying sales: use seed range.
-- With limited sales: use a blended range so one outlier does not replace the seed range.
-- After a configurable minimum sample threshold: actual transaction history becomes authoritative.
-- Preserve sample count and source/status so the UI/backend knows whether a range is seed, blended, or actual.
-- Exclude cancelled, refunded, fraudulent, test, duplicate, or otherwise non-qualifying transactions.
-- Use robust range logic (for example trimmed/percentile boundaries) rather than raw lifetime min/max so one abnormal transaction cannot permanently distort the market range.
+- With no qualifying orders: use seed range.
+- With limited order history: use a blended seed/actual range.
+- After a configurable minimum sample threshold: transaction history becomes authoritative.
+- Exclude cancelled, refunded, fraudulent, test, duplicate, or otherwise non-qualifying orders from learning statistics.
+- Use robust range logic instead of raw lifetime min/max so outliers do not permanently distort displayed market ranges.
+
+### Ecommerce auto-pricing update
+
+The same qualifying order also updates the matching **Year + Make + Model + Part** ecommerce pricing profile. This is the more granular table used for automated ecommerce pricing/listing decisions.
+
+Order creation/update processing should therefore publish one pricing event that can update both aggregates without duplicating business logic.
+
+Recommended processing concept:
+
+`Order created/qualified -> pricing update service -> update lead-form Make+Model+Part profile -> update ecommerce Year+Make+Model+Part profile -> increment versions/cache invalidation`
+
+PostgreSQL remains authoritative for both tables.
 
 ## 6. Nationwide availability terminology
 
@@ -113,29 +147,29 @@ Preferred public terms:
 
 Do not use `Yards Found` in the new customer-facing UI.
 
-## 7. Minimize database reads
+## 7. Minimize lead-form database reads
 
 The browser must not query PostgreSQL every time the customer changes Year, Make, Model, or Part.
 
 Canonical approach:
 
 1. On the customer's first interaction that needs pricing/catalog intelligence, call one lightweight bootstrap/config endpoint.
-2. The backend returns a versioned, compact lead-form dataset containing the active parts catalog and Make + Model + Part display price profiles needed by the form.
-3. Store that dataset in browser memory and `sessionStorage` (or equivalent session cache).
+2. The backend returns a versioned, compact dataset containing the active parts catalog and the **Make + Model + Part lead-form price profiles only**.
+3. Store that dataset in browser memory and `sessionStorage` or equivalent session cache.
 4. Subsequent field changes use the cached client-side dataset only.
-5. Year changes do not require price-profile reads because Year is not part of the pricing-profile key.
-6. Do not re-read PostgreSQL for ordinary form changes.
-7. A new DB/API read occurs only when the cache is absent, expired, or its version is stale, or when the user explicitly requests a fresher availability check.
+5. Year changes do not require another lead-form price-profile read because Year is not part of the lead-form pricing key.
+6. Do not send the larger Year-sensitive ecommerce pricing table to the lead form.
+7. A new API/data read occurs only when the bootstrap cache is absent, expired, or its version is stale, or when the customer explicitly requests a fresher availability check.
 
 Recommended response metadata:
 - `catalog_version`
-- `price_profile_version`
+- `lead_price_profile_version`
 - `generated_at`
 - `expires_at`
 
-The bootstrap endpoint itself should use an application/distributed cache (for example Render process cache and/or Redis when available) so even first-session requests do not repeatedly hit PostgreSQL.
+The bootstrap endpoint should itself use application/distributed caching so even first-session requests do not repeatedly hit PostgreSQL. Static/versioned bootstrap payloads may also be served through Cloudflare/CDN where practical.
 
-Static/versioned catalog payloads may also be served from Cloudflare/CDN where practical. PostgreSQL remains the system of record.
+The Year-sensitive ecommerce pricing table can use server-side application/Redis caching independently for ecommerce listing and pricing operations. It is not part of ordinary lead-form field-change behavior.
 
 ## 8. Estimated availability versus confirmed availability
 
