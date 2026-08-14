@@ -14,6 +14,7 @@ import { UsedPartsPage } from "../src/pages/UsedPartsPage.js";
 import { AboutPage } from "../src/pages/AboutPage.js";
 import { ContactPage } from "../src/pages/ContactPage.js";
 import { WarrantyTermsPage } from "../src/pages/WarrantyTermsPage.js";
+import { ShippingPolicyPage } from "../src/pages/ShippingPolicyPage.js";
 import { siteConfig } from "../src/config/site.js";
 
 type PageMeta = { title:string; description:string; path:string; robots?:string; extraCss?:string[]; };
@@ -33,5 +34,6 @@ await writePage("/used-parts/",renderToStaticMarkup(<UsedPartsPage/>),{title:"Us
 await writePage("/about/",renderToStaticMarkup(<AboutPage/>),{title:"About Big Sky Salvage LLC | Used Auto Parts",description:"Learn how Big Sky Salvage serves used auto parts customers through one company website and dedicated sales teams with direct customer support.",path:"/about/"});
 await writePage("/contact/",renderToStaticMarkup(<ContactPage/>),{title:"Contact Big Sky Salvage LLC | Customer & Sales Team Support",description:"Contact Big Sky Salvage, request a used auto part quote, or find your existing Big Sky sales team and representative.",path:"/contact/"});
 await writePage("/warranty-terms-and-conditions/",renderToStaticMarkup(<WarrantyTermsPage/>),{title:"Warranty & Terms | Big Sky Salvage LLC",description:"Warranty policy and terms and conditions for Big Sky Salvage LLC used auto parts orders, including engines and transmissions.",path:"/warranty-terms-and-conditions/"});
-await cp("public/styles.css","dist/styles.css");await cp("public/team-search.css","dist/team-search.css");await cp("public/team-page.css","dist/team-page.css");await cp("public/site.js","dist/site.js");console.log("Built Pages 1-13 including /warranty-terms-and-conditions/");}
+await writePage("/shipping-policy/",renderToStaticMarkup(<ShippingPolicyPage/>),{title:"Shipping Policy | Big Sky Salvage LLC",description:"Shipping policy for Big Sky Salvage VIN-verified ABS modules, ABS pumps and ABS assemblies, including processing, carriers, tracking, charges and delivery inspection.",path:"/shipping-policy/"});
+await cp("public/styles.css","dist/styles.css");await cp("public/team-search.css","dist/team-search.css");await cp("public/team-page.css","dist/team-page.css");await cp("public/site.js","dist/site.js");console.log("Built Pages 1-14 including /shipping-policy/");}
 build().catch(error=>{console.error(error);process.exit(1);});
