@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { mkdir, cp, writeFile } from "node:fs/promises";
 import { HomePage } from "../src/pages/HomePage.js";
 import { SalesDirectoryPage } from "../src/pages/SalesDirectoryPage.js";
+import { Team001Page } from "../src/pages/Team001Page.js";
 import { siteConfig } from "../src/config/site.js";
 
 type PageMeta = {
@@ -10,6 +11,7 @@ type PageMeta = {
   description: string;
   path: string;
   robots?: string;
+  extraCss?: string[];
 };
 
 function documentTemplate(body:string, meta:PageMeta){
@@ -35,6 +37,7 @@ function documentTemplate(body:string, meta:PageMeta){
       {"@type":"WebPage","name":meta.title,"url":url,"isPartOf":{"@type":"WebSite","name":siteConfig.brand,"url":siteConfig.domain+"/"}}
     ]
   };
+  const extraCss=(meta.extraCss??[]).map((href)=>`<link rel="stylesheet" href="${href}">`).join("\n");
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -50,6 +53,7 @@ function documentTemplate(body:string, meta:PageMeta){
 <meta property="og:url" content="${url}">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/team-search.css">
+${extraCss}
 <script type="application/ld+json">${JSON.stringify(structuredData)}</script>
 </head>
 <body>${body}<script src="/site.js" defer></script></body>
@@ -85,11 +89,24 @@ async function build(){
     }
   );
 
+  await writePage(
+    "/sales/team-001/",
+    renderToStaticMarkup(<Team001Page/>),
+    {
+      title:"Big Sky Salvage Sales Team 001 | Used Auto Parts",
+      description:"Contact Big Sky Salvage Sales Team 001 for used auto parts, fitment support, quotes, and order assistance.",
+      path:"/sales/team-001/",
+      extraCss:["/team-page.css"]
+    }
+  );
+
   await cp("public/styles.css","dist/styles.css");
   await cp("public/team-search.css","dist/team-search.css");
+  await cp("public/team-page.css","dist/team-page.css");
   await cp("public/site.js","dist/site.js");
   console.log("Built Page 1: /");
   console.log("Built Page 2: /sales/");
+  console.log("Built Page 3: /sales/team-001/");
 }
 
 build().catch((error)=>{console.error(error);process.exit(1);});
