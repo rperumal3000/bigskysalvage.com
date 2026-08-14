@@ -8,7 +8,6 @@ export const siteConfig = {
     postalCode: "34744",
     country: "US"
   },
-  corporatePhone: "",
   corporateEmail: "",
   leadApiEndpoint: "",
   leadSource: "corporate_web",
