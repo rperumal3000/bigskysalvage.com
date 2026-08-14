@@ -3,6 +3,48 @@
   const params=new URLSearchParams(window.location.search);
   attributionKeys.forEach((key)=>{const value=params.get(key);if(value){sessionStorage.setItem(`bss_${key}`,value);}});
 
+  const normalize=(value)=>(value||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  const searchInput=document.querySelector("[data-team-search-input]");
+  const clearButton=document.querySelector("[data-team-search-clear]");
+  const teamCards=[...document.querySelectorAll("[data-team-card]")];
+  const emptyState=document.querySelector("[data-team-search-empty]");
+
+  function applyTeamSearch(){
+    if(!searchInput)return;
+    const query=normalize(searchInput.value);
+    let visibleMembers=0;
+
+    teamCards.forEach((card)=>{
+      const teamIndex=normalize(card.dataset.teamIndex);
+      const members=[...card.querySelectorAll("[data-team-member]")];
+      const teamMatches=!query||teamIndex.includes(query);
+      let cardMatches=0;
+
+      members.forEach((member)=>{
+        const memberMatches=teamMatches||normalize(member.dataset.searchIndex).includes(query);
+        member.hidden=!memberMatches;
+        if(memberMatches)cardMatches+=1;
+      });
+
+      card.hidden=cardMatches===0;
+      visibleMembers+=cardMatches;
+    });
+
+    if(emptyState)emptyState.hidden=visibleMembers!==0;
+  }
+
+  if(searchInput){
+    searchInput.addEventListener("input",applyTeamSearch);
+    searchInput.addEventListener("search",applyTeamSearch);
+  }
+  if(clearButton){
+    clearButton.addEventListener("click",()=>{
+      searchInput.value="";
+      applyTeamSearch();
+      searchInput.focus();
+    });
+  }
+
   const form=document.getElementById("corporate-lead-form");
   if(!form)return;
   const status=document.getElementById("form-status");
@@ -11,7 +53,7 @@
     event.preventDefault();
     const endpoint=form.dataset.apiEndpoint||"";
     if(!endpoint){
-      status.textContent="Quote submission is not yet connected. Please use the Big Sky contact page while this page is being commissioned.";
+      status.textContent="Quote submission is not yet connected. Please use the sales-team directory if you are an existing customer.";
       return;
     }
 
@@ -46,7 +88,7 @@
       if(!response.ok)throw new Error("submission_failed");
       form.reset();status.textContent="Thank you. Big Sky Salvage received your request.";
     }catch(error){
-      status.textContent="We could not submit the request. Please try again or contact Big Sky Salvage.";
+      status.textContent="We could not submit the request. Please try again.";
     }finally{
       button.disabled=false;button.textContent="Get My Quote";
     }
