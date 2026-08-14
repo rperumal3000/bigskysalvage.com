@@ -1,11 +1,20 @@
 import React from "react";
 import { siteConfig } from "../config/site.js";
+import { SiteHeader } from "../ui/SiteHeader.js";
+import { SiteFooter } from "../ui/SiteFooter.js";
+import { PageHero } from "../ui/PageHero.js";
 
 export function ContactPage(){
   return <>
-    <header className="site-header"><div className="container header-inner"><a className="brand" href="/" aria-label="Big Sky Salvage home"><span className="brand-mark">BSS</span><span className="brand-copy"><strong>BIG SKY</strong><span>SALVAGE</span></span></a><nav className="desktop-nav" aria-label="Primary navigation"><a href="/used-engines/">Used Engines</a><a href="/used-transmissions/">Used Transmissions</a><a href="/used-abs-modules/">Used ABS Modules</a><a href="/sales/">Find Your Sales Team</a><a href="/about/">About</a></nav><div className="header-actions"><a className="btn btn-primary" href="#contact-form">Send a Message</a></div></div></header>
+    <SiteHeader
+      primaryCta={{label:"Send a Message",href:"#contact-form"}}
+    />
     <main>
-      <section className="directory-hero"><div className="container directory-hero-inner"><span className="eyebrow">Contact Big Sky Salvage</span><h1>How Can We Help?</h1><p>Choose the path that matches your request. Existing customers can reconnect directly with their sales team, while new part requests and general messages can be submitted online.</p></div></section>
+      <PageHero
+        eyebrow="Contact Big Sky Salvage"
+        title="How Can We Help?"
+        description="Choose the path that matches your request. Existing customers can reconnect directly with their sales team, while new part requests and general messages can be submitted online."
+      />
 
       <section className="section"><div className="container"><div className="category-grid">
         <a className="category-card" href="/sales/"><span className="category-kicker">Existing Customer</span><strong>Find Your Sales Team</strong><span>Search by team number, representative name, extension, toll-free number, or direct local number.</span></a>
@@ -17,7 +26,6 @@ export function ContactPage(){
 
       <section className="section" id="contact-form"><div className="container narrow"><div className="centered"><span className="eyebrow dark">General Contact</span><h2>Send Big Sky Salvage a message</h2><p>For a new part quote, use the dedicated quote form. For an existing sales relationship, use the team directory. This form is for other Big Sky Salvage inquiries.</p></div><div className="quote-card"><form id="corporate-contact-form" data-api-endpoint={siteConfig.leadApiEndpoint}><label>Name<input name="contact_name" autoComplete="name" required /></label><div className="form-grid two"><label>Phone<input name="contact_phone" type="tel" autoComplete="tel" /></label><label>Email<input name="contact_email" type="email" autoComplete="email" required /></label></div><label>Reason for contacting Big Sky<select name="contact_reason" required defaultValue=""><option value="" disabled>Select a reason</option><option value="customer_service">Customer service</option><option value="order_question">Order question</option><option value="business_inquiry">Business inquiry</option><option value="website_question">Website question</option><option value="other">Other</option></select></label><label>Order number <span className="optional">If applicable</span><input name="order_number" /></label><label>Message<textarea name="message" rows={6} required></textarea></label><input type="hidden" name="source" value={siteConfig.leadSource}/><input type="hidden" name="form_name" value="corporate_contact"/><input type="hidden" name="form_type" value="contact_request"/><input type="hidden" name="sales_team_id" value=""/><button className="btn btn-primary btn-submit" type="submit">Send Message</button><p className="form-note">By submitting, you agree that Big Sky Salvage may contact you regarding this inquiry. Message and data rates may apply for SMS.</p><div id="form-status" className="form-status" role="status" aria-live="polite"></div></form></div></div></section>
     </main>
-
-    <footer className="site-footer"><div className="container footer-grid"><div><div className="footer-brand">BIG SKY SALVAGE</div><p>Used auto parts sourcing with dedicated sales-team support.</p></div><div><strong>Parts</strong><a href="/used-engines/">Used Engines</a><a href="/used-transmissions/">Used Transmissions</a><a href="/used-abs-modules/">Used ABS Modules</a><a href="/used-parts/">Used Parts</a></div><div><strong>Customer Support</strong><a href="/sales/">Find Your Sales Team</a><a href="/contact/">Contact</a><a href="/shipping-policy/">Shipping Policy</a><a href="/warranty-terms-and-conditions/">Warranty & Terms</a></div><div><strong>Business</strong><span>{siteConfig.registeredAddress.street}</span><span>{siteConfig.registeredAddress.city}, {siteConfig.registeredAddress.state} {siteConfig.registeredAddress.postalCode}</span><a href="/about/">About Big Sky</a><a href="/privacy-policy/">Privacy Policy</a></div></div><div className="container footer-bottom"><span>© 2026 Big Sky Salvage LLC</span><span>Powered by My Safari Apps LLC</span></div></footer>
+    <SiteFooter />
   </>;
 }
