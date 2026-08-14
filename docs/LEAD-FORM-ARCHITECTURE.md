@@ -45,16 +45,15 @@ The public site remains static HTML/CSS with minimal JavaScript. Native system f
 Preserve the advanced result-panel UX. After Step 1, show:
 - Starting / Low Estimated Price
 - Market Price Range
+- Part Locations Found
 - Estimated Availability
 - Refresh Availability action
 
-The existing prototype behavior that generates an availability quantity for conversion/urgency is preserved, but the customer-facing label must be **Estimated Availability** so it is not presented as a verified real-time inventory count.
+**Part Locations Found is enabled from day one.** It replaces the old `Yards Found` label and preserves the prototype location-count conversion signal while using terminology appropriate for Big Sky Salvage's nationwide multi-location / multi-warehouse sourcing model.
 
-The old `Yards Found` metric is removed from the default Big Sky result panel. Big Sky is a nationwide multi-location / multi-warehouse sourcing operation, so a yard count is not the right customer-facing concept.
+The existing prototype behavior that generates availability and location-count guidance for conversion/urgency is preserved. The quantity must be labeled **Estimated Availability** so it is not represented as a verified real-time inventory count. `Part Locations Found` is a sourcing/availability guidance metric and must not be described as a confirmed warehouse inventory count unless backed by verified data.
 
-If a location-count metric is ever reintroduced, the preferred label is **Part Locations Found**, but it should only be shown when the displayed number is backed by a defined availability model or verified sourcing data. The default launch UI should omit the location-count card entirely to reduce clutter and improve mobile conversion.
-
-The result panel should remain conversion-oriented and may use urgency messaging such as inventory changing quickly, while clearly distinguishing estimates from confirmed availability.
+The result panel should remain conversion-oriented and may use urgency messaging such as inventory changing quickly, while clearly distinguishing estimated availability from confirmed availability.
 
 ## 4. Initial pricing catalog table
 
@@ -62,14 +61,16 @@ The existing full-parts catalog and configured market price ranges are seed/init
 
 Recommended table: `product_market_profiles`
 
+**Pricing profile key is Make + Model + Part only. Year is intentionally excluded from this table.** The customer's Year is still captured and preserved in the lead/order/fitment workflow, but it does not expand the price-profile table. This keeps the pricing dataset compact for caching, searching, and browser bootstrap delivery.
+
 Core fields:
 - `id`
 - `tenant_id`
-- `product_key`
-- `product_name`
+- `make`
+- `model`
+- `part_key`
+- `part_name`
 - `category`
-- `year_from` nullable
-- `year_to` nullable
 - `seed_min_price`
 - `seed_max_price`
 - `actual_min_price` nullable
@@ -82,11 +83,13 @@ Core fields:
 - `created_at`
 - `updated_at`
 
-`display_min_price` and `display_max_price` are server-maintained values used by the frontend. The frontend must not calculate long-term ranges independently.
+Recommended unique lookup/index key: `(tenant_id, make, model, part_key)`.
+
+There are no `year_from`, `year_to`, or year-specific price-profile rows. `display_min_price` and `display_max_price` are server-maintained values used by the frontend. The frontend must not calculate long-term ranges independently.
 
 ## 5. Learning price range from sales
 
-Every completed qualifying sale updates the market profile for the sold Product and applicable vehicle/year scope.
+Every completed qualifying sale updates the market profile for the sold **Make + Model + Part** combination. Vehicle Year remains part of the transaction record but is not part of the pricing-profile aggregation key.
 
 The price table gradually transitions from seed values to actual Big Sky transaction-derived values.
 
@@ -103,14 +106,12 @@ Recommended behavior:
 Big Sky Salvage is modeled as a nationwide multi-location / multi-warehouse sourcing operation.
 
 Preferred public terms:
-- `Estimated Availability` — default result-panel quantity label
+- `Part Locations Found` — enabled from day one
+- `Estimated Availability` — estimated quantity label
 - `Availability` / `Refresh Availability`
-- `Part Locations Found` — optional only if a location-count metric is intentionally enabled
 - `Nationwide Sourcing` — descriptive brand/support wording where appropriate
 
 Do not use `Yards Found` in the new customer-facing UI.
-
-For the initial launch, omit a separate location-count card and keep the result panel focused on price range plus Estimated Availability.
 
 ## 7. Minimize database reads
 
@@ -119,11 +120,12 @@ The browser must not query PostgreSQL every time the customer changes Year, Make
 Canonical approach:
 
 1. On the customer's first interaction that needs pricing/catalog intelligence, call one lightweight bootstrap/config endpoint.
-2. The backend returns a versioned, compact lead-form dataset containing the active parts catalog and display price profiles needed by the form.
+2. The backend returns a versioned, compact lead-form dataset containing the active parts catalog and Make + Model + Part display price profiles needed by the form.
 3. Store that dataset in browser memory and `sessionStorage` (or equivalent session cache).
 4. Subsequent field changes use the cached client-side dataset only.
-5. Do not re-read PostgreSQL for ordinary form changes.
-6. A new DB/API read occurs only when the cache is absent, expired, or its version is stale, or when the user explicitly requests a true availability refresh.
+5. Year changes do not require price-profile reads because Year is not part of the pricing-profile key.
+6. Do not re-read PostgreSQL for ordinary form changes.
+7. A new DB/API read occurs only when the cache is absent, expired, or its version is stale, or when the user explicitly requests a fresher availability check.
 
 Recommended response metadata:
 - `catalog_version`
@@ -137,9 +139,13 @@ Static/versioned catalog payloads may also be served from Cloudflare/CDN where p
 
 ## 8. Estimated availability versus confirmed availability
 
-The initial Big Sky result panel preserves the prototype's generated availability quantity as a conversion aid. It must be labeled **Estimated Availability**, not `Quantity Available`, `In Stock`, or another phrase that implies a verified live count.
+The initial Big Sky result panel preserves the prototype's generated availability quantity and location-count behavior as conversion aids.
 
-Ordinary Year/Make/Model/Part changes calculate or display this estimate from the already-loaded client-side/bootstrap dataset and must not trigger additional PostgreSQL reads.
+- Generated quantity is labeled **Estimated Availability**.
+- Generated sourcing/location count is labeled **Part Locations Found**.
+- Do not label generated quantity as `In Stock` or otherwise claim it is a verified live count.
+
+Ordinary Year/Make/Model/Part changes calculate or display these guidance values from already-loaded client-side/bootstrap logic and must not trigger additional PostgreSQL reads.
 
 The explicit `Refresh Availability` action is separate. It may call the backend when Big Sky wants to perform a fresher sourcing/availability check. If that call returns verified inventory/location data, the UI may distinguish it as **Confirmed Availability** or another clearly factual label.
 
