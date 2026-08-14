@@ -1,6 +1,8 @@
 import React from "react";
 import { siteConfig } from "../config/site.js";
 import { salesTeams } from "../config/salesTeams.js";
+import { SiteHeader } from "../ui/SiteHeader.js";
+import { SiteFooter } from "../ui/SiteFooter.js";
 
 const team = salesTeams.find((item) => item.id === "team-001")!;
 
@@ -11,28 +13,20 @@ function telHref(value: string) {
 export function Team001AbsModulePage() {
   return (
     <>
-      <header className="site-header ads-header">
-        <div className="container header-inner">
-          <a className="brand" href="/" aria-label="Big Sky Salvage home">
-            <span className="brand-mark">BSS</span>
-            <span className="brand-copy"><strong>BIG SKY</strong><span>SALVAGE</span></span>
-          </a>
-          <div className="ads-team-id">
-            <span>Sales Team 001</span>
-            <small>ABS Module Specialists</small>
-          </div>
-          <div className="header-actions">
-            <a className="btn btn-secondary ads-call" href={telHref(team.tollFree)}>Call {team.tollFree}</a>
-            <a className="btn btn-primary" href="#quote">Get ABS Quote</a>
-          </div>
-        </div>
-      </header>
+      <SiteHeader
+        nav={[
+          { label: "Team 001", href: "/sales/team-001/" },
+          { label: "Sales Teams", href: "/sales/" }
+        ]}
+        secondaryCta={{ label: `Call ${team.tollFree}`, href: telHref(team.tollFree) }}
+        primaryCta={{ label: "Get ABS Quote", href: "#quote" }}
+      />
 
       <main>
         <section className="abs-hero">
           <div className="container abs-hero-grid">
             <div className="abs-hero-copy">
-              <span className="eyebrow">Big Sky Salvage • Team 001</span>
+              <span className="eyebrow">Big Sky Salvage • Team 001 • ABS Module Specialists</span>
               <h1>Need the Correct Used ABS Module, Pump or Assembly?</h1>
               <p className="hero-lede">Send your vehicle information and Team 001 will review the request for fitment and available used OEM ABS options.</p>
 
@@ -139,15 +133,7 @@ export function Team001AbsModulePage() {
         </section>
       </main>
 
-      <footer className="site-footer">
-        <div className="container footer-grid">
-          <div><div className="footer-brand">BIG SKY SALVAGE</div><p>Team 001 ABS sales page for used OEM ABS module, pump and assembly requests.</p></div>
-          <div><strong>Team 001</strong><a href={telHref(team.tollFree)}>{team.tollFree}</a><a href="/sales/team-001/">Team 001 Page</a><a href="/sales/">Sales Team Directory</a></div>
-          <div><strong>Customer Support</strong><a href="/contact/">Contact</a><a href="/shipping-policy/">Shipping Policy</a><a href="/warranty-terms-and-conditions/">Warranty & Terms</a></div>
-          <div><strong>Business</strong><span>{siteConfig.registeredAddress.street}</span><span>{siteConfig.registeredAddress.city}, {siteConfig.registeredAddress.state} {siteConfig.registeredAddress.postalCode}</span><a href="/privacy-policy/">Privacy Policy</a></div>
-        </div>
-        <div className="container footer-bottom"><span>© 2026 Big Sky Salvage LLC</span><span>Powered by My Safari Apps LLC</span></div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
