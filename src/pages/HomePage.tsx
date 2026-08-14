@@ -29,7 +29,7 @@ export function HomePage() {
       </header>
 
       <main>
-        <section className="hero">
+        <section className="hero home-hero">
           <div className="container hero-grid">
             <div className="hero-copy">
               <span className="eyebrow">Big Sky Salvage • Used Auto Parts Nationwide</span>
@@ -80,10 +80,10 @@ export function HomePage() {
         </section>
 
         <section className="service-strip">
-          <div className="container service-grid">
-            <article><strong>Used Engines</strong><span>Vehicle-specific engine sourcing and fitment support.</span><a href="/used-engines/">Explore engines →</a></article>
-            <article><strong>Used Transmissions</strong><span>Automatic, manual, and applicable transmission options.</span><a href="/used-transmissions/">Explore transmissions →</a></article>
-            <article><strong>Used ABS Modules</strong><span>OEM ABS pumps, modules, and assemblies where available.</span><a href="/used-abs-modules/">Explore ABS modules →</a></article>
+          <div className="container service-grid media-service-grid">
+            <article><img className="service-photo" src="/assets/engine-bigsky.webp" alt="Used engine available through Big Sky Salvage" loading="lazy"/><strong>Used Engines</strong><span>Vehicle-specific engine sourcing and fitment support.</span><a href="/used-engines/">Explore engines →</a></article>
+            <article><img className="service-photo" src="/assets/transmission-bigsky.webp" alt="Used transmission available through Big Sky Salvage" loading="lazy"/><strong>Used Transmissions</strong><span>Automatic, manual, and applicable transmission options.</span><a href="/used-transmissions/">Explore transmissions →</a></article>
+            <article><img className="service-photo" src="/assets/hero.webp" alt="Big Sky Salvage facility" loading="lazy"/><strong>Big Sky Salvage</strong><span>One Big Sky brand with dedicated sales teams and customer support.</span><a href="/about/">About Big Sky →</a></article>
           </div>
         </section>
 
@@ -117,7 +117,7 @@ export function HomePage() {
 
       <footer className="site-footer">
         <div className="container footer-grid">
-          <div><div className="footer-brand">BIG SKY SALVAGE</div><p>Used auto parts sourcing with fitment support and nationwide shipping options.</p></div>
+          <div><img className="footer-logo" src="/assets/logo.webp" alt="Big Sky Salvage"/><p>Used auto parts sourcing with fitment support and nationwide shipping options.</p></div>
           <div><strong>Parts</strong><a href="/used-engines/">Used Engines</a><a href="/used-transmissions/">Used Transmissions</a><a href="/used-abs-modules/">Used ABS Modules</a><a href="/used-parts/">Recently Sold / Used Parts</a></div>
           <div><strong>Customer Support</strong><a href="#find-sales-team">Find Your Sales Team</a><a href="/contact/">Contact</a><a href="/shipping-policy/">Shipping Policy</a><a href="/warranty-terms-and-conditions/">Warranty & Terms</a></div>
           <div><strong>Business</strong><span>{siteConfig.registeredAddress.street}</span><span>{siteConfig.registeredAddress.city}, {siteConfig.registeredAddress.state} {siteConfig.registeredAddress.postalCode}</span><a href="/privacy-policy/">Privacy Policy</a></div>
