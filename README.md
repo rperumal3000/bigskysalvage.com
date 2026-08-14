@@ -12,6 +12,26 @@ Canonical source repository for the Big Sky Salvage public website.
 - Google Ads sales-team pages live under `/sales/team-XXX/`.
 - Transaction-driven organic SEO pages use `/used-parts/{year}-{make}-{model}-{part}/`.
 
-## Build approach
+## Build
 
-Pages are developed and approved page-by-page. Generated HTML is a deployment artifact and is never the source of truth.
+```bash
+npm install
+npm run build
+```
+
+The build writes static output to `dist/`. Generated HTML is a deployment artifact and is never the source of truth.
+
+## Page status
+
+- [x] `/` Corporate homepage — Page 1
+- [ ] `/sales/` Sales Team Directory
+- [ ] `/sales/team-001/`
+- [ ] `/sales/team-001/abs-module/`
+- [ ] `/sales/team-002/`
+- [ ] `/sales/team-003/`
+- [ ] Corporate product/category and policy pages
+- [ ] SalvagePilot transaction-driven SEO publishing
+
+## Page 1 configuration still required
+
+`src/config/site.ts` intentionally leaves `corporatePhone`, `corporateEmail`, and `leadApiEndpoint` blank until approved values are supplied. The corporate homepage does not fall back to Team 1 contact details.
