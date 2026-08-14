@@ -1,5 +1,5 @@
 import React from "react";
-import { siteConfig } from "../config/site.js";
+import { LeadForm } from "../components/LeadForm.js";
 import { salesTeams } from "../config/salesTeams.js";
 import { SiteHeader } from "../ui/SiteHeader.js";
 import { SiteFooter } from "../ui/SiteFooter.js";
@@ -58,17 +58,8 @@ export function Team001Page(){
       </div></section>
 
       <section className="section" id="quote"><div className="container team-quote-grid">
-        <div><span className="eyebrow dark">Team 001 Quote Request</span><h2>Tell Team 001 what part you need</h2><p>This form preserves Team 001 attribution from the first request through the SalvagePilot lead workflow.</p><div className="team-attribution-note"><strong>Assigned sales team:</strong><span>Team 001</span></div></div>
-        <div className="quote-card team-quote-card"><form data-lead-form data-api-endpoint={siteConfig.leadApiEndpoint}>
-          <div className="form-grid two"><label>Year<input name="year" inputMode="numeric" placeholder="2019" required /></label><label>Make<input name="make" placeholder="Ford" required /></label></div>
-          <div className="form-grid two"><label>Model<input name="model" placeholder="F-150" required /></label><label>Part needed<select name="part_type" required defaultValue=""><option value="" disabled>Select a part</option><option>Engine</option><option>Transmission</option><option>ABS Module</option><option>Other</option></select></label></div>
-          <label>VIN <span className="optional">Optional</span><input name="vin" placeholder="17-character VIN" maxLength={17} /></label>
-          <label>Name<input name="contact_name" autoComplete="name" required /></label>
-          <div className="form-grid two"><label>Phone<input name="contact_phone" type="tel" autoComplete="tel" required /></label><label>Email<input name="contact_email" type="email" autoComplete="email" /></label></div>
-          <input type="hidden" name="source" value="google_ads_team_page"/><input type="hidden" name="form_name" value="team_001_quote"/><input type="hidden" name="form_type" value="quote_request"/><input type="hidden" name="sales_team_id" value="team-001"/>
-          <button className="btn btn-primary btn-submit" type="submit">Get My Quote</button>
-          <p className="form-note">By submitting, you agree that Big Sky Salvage may contact you about this request. Message and data rates may apply for SMS.</p><div className="form-status" data-form-status role="status" aria-live="polite"></div>
-        </form></div>
+        <div><span className="eyebrow dark">Team 001 Quote Request</span><h2>Tell Team 001 what part you need</h2><p>This form preserves Team 001 attribution from the first request through the SalvagePilot lead workflow, checkout, order, invoice, and reporting.</p><div className="team-attribution-note"><strong>Assigned sales team:</strong><span>Team 001</span></div></div>
+        <LeadForm salesTeamId="team-001" source="google_ads_team_page" formName="team_001_quote" formType="quote_request" heading="Find your part with Team 001" subheading="Choose your vehicle and part to see market guidance, estimated availability, and part locations before submitting." />
       </div></section>
 
       <section className="section soft" id="representatives"><div className="container"><div className="team-rep-heading"><span className="eyebrow dark">Team 001 Directory</span><h2>Contact your representative directly</h2><p>Use the Team 001 toll-free number with the listed extension, or call the direct local number.</p></div><div className="rep-grid">{team.members.map(member=><article className="rep-card" key={member.extension}><span className="rep-extension">Ext. {member.extension}</span><h3>{member.name}</h3><div className="rep-phone-group"><span>Team toll-free</span><a href={telHref(team.tollFree)}>{team.tollFree}</a></div><div className="rep-phone-group"><span>Direct local</span><a href={telHref(member.directLocal)}>{member.directLocal}</a></div></article>)}</div></div></section>
