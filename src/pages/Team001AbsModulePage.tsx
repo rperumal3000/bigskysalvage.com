@@ -1,5 +1,5 @@
 import React from "react";
-import { siteConfig } from "../config/site.js";
+import { LeadForm } from "../components/LeadForm.js";
 import { salesTeams } from "../config/salesTeams.js";
 import { SiteHeader } from "../ui/SiteHeader.js";
 import { SiteFooter } from "../ui/SiteFooter.js";
@@ -44,34 +44,16 @@ export function Team001AbsModulePage() {
               </div>
             </div>
 
-            <aside className="quote-card abs-quote-card" id="quote">
-              <div className="quote-card-head">
-                <span className="eyebrow dark">Free ABS Parts Quote</span>
-                <h2>Tell us about your vehicle</h2>
-                <p>VIN is recommended because ABS components can vary by vehicle configuration.</p>
-              </div>
-
-              <form data-lead-form data-api-endpoint={siteConfig.leadApiEndpoint}>
-                <label>VIN <span className="optional">Recommended</span><input name="vin" placeholder="17-character VIN" maxLength={17} autoComplete="off" /></label>
-                <div className="form-grid three abs-vehicle-grid">
-                  <label>Year<input name="year" inputMode="numeric" placeholder="2019" required /></label>
-                  <label>Make<input name="make" placeholder="Ford" required /></label>
-                  <label>Model<input name="model" placeholder="F-150" required /></label>
-                </div>
-                <label>ABS part needed<select name="part_type" required defaultValue="ABS Module"><option>ABS Module</option><option>ABS Pump</option><option>ABS Assembly</option><option>Not Sure</option></select></label>
-                <label>Full Name<input name="contact_name" autoComplete="name" required /></label>
-                <div className="form-grid two">
-                  <label>Phone<input name="contact_phone" type="tel" autoComplete="tel" required /></label>
-                  <label>Email<input name="contact_email" type="email" autoComplete="email" /></label>
-                </div>
-                <input type="hidden" name="source" value="google_ads_team_product_page" />
-                <input type="hidden" name="form_name" value="team_001_abs_module_quote" />
-                <input type="hidden" name="form_type" value="quote_request" />
-                <input type="hidden" name="sales_team_id" value="team-001" />
-                <button className="btn btn-primary btn-submit abs-submit" type="submit">Get My ABS Quote</button>
-                <p className="form-note">By submitting, you agree that Big Sky Salvage may contact you about this request. Message and data rates may apply for SMS.</p>
-                <div className="form-status" data-form-status role="status" aria-live="polite"></div>
-              </form>
+            <aside id="quote">
+              <LeadForm
+                salesTeamId="team-001"
+                source="google_ads_team_product_page"
+                formName="team_001_abs_module_quote"
+                formType="quote_request"
+                preselectedPart="ABS Module"
+                heading="Tell us about your vehicle"
+                subheading="ABS components can vary by vehicle configuration. Choose your vehicle to see estimated market guidance before submitting."
+              />
             </aside>
           </div>
         </section>
