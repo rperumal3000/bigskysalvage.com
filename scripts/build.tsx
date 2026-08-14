@@ -8,6 +8,7 @@ import { Team001AbsModulePage } from "../src/pages/Team001AbsModulePage.js";
 import { Team002Page } from "../src/pages/Team002Page.js";
 import { Team003Page } from "../src/pages/Team003Page.js";
 import { UsedEnginesPage } from "../src/pages/UsedEnginesPage.js";
+import { UsedTransmissionsPage } from "../src/pages/UsedTransmissionsPage.js";
 import { siteConfig } from "../src/config/site.js";
 
 type PageMeta = { title:string; description:string; path:string; robots?:string; extraCss?:string[]; };
@@ -21,5 +22,6 @@ await writePage("/sales/team-001/abs-module/",renderToStaticMarkup(<Team001AbsMo
 await writePage("/sales/team-002/",renderToStaticMarkup(<Team002Page/>),{title:"Used Auto Parts Quote | Big Sky Salvage Sales Team 002",description:"Request a used auto parts quote from Big Sky Salvage Sales Team 002. Submit year, make, model, part, and VIN when available.",path:"/sales/team-002/",robots:"noindex,follow",extraCss:["/team-page.css"]});
 await writePage("/sales/team-003/",renderToStaticMarkup(<Team003Page/>),{title:"Contact Big Sky Salvage Sales Team 003",description:"Contact Big Sky Salvage Sales Team 003 or locate your representative by extension and direct local number.",path:"/sales/team-003/",robots:"noindex,follow",extraCss:["/team-page.css"]});
 await writePage("/used-engines/",renderToStaticMarkup(<UsedEnginesPage/>),{title:"Used Engines for Sale | Big Sky Salvage",description:"Request a used OEM engine quote for cars, trucks and SUVs from Big Sky Salvage. Submit year, make, model and VIN when available for fitment review.",path:"/used-engines/"});
-await cp("public/styles.css","dist/styles.css");await cp("public/team-search.css","dist/team-search.css");await cp("public/team-page.css","dist/team-page.css");await cp("public/site.js","dist/site.js");console.log("Built Pages 1-7 including /used-engines/");}
+await writePage("/used-transmissions/",renderToStaticMarkup(<UsedTransmissionsPage/>),{title:"Used Transmissions for Sale | Big Sky Salvage",description:"Request a used OEM transmission quote for cars, trucks and SUVs from Big Sky Salvage. Submit year, make, model and VIN when available for fitment review.",path:"/used-transmissions/"});
+await cp("public/styles.css","dist/styles.css");await cp("public/team-search.css","dist/team-search.css");await cp("public/team-page.css","dist/team-page.css");await cp("public/site.js","dist/site.js");console.log("Built Pages 1-8 including /used-transmissions/");}
 build().catch(error=>{console.error(error);process.exit(1);});
