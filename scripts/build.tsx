@@ -5,6 +5,7 @@ import { HomePage } from "../src/pages/HomePage.js";
 import { SalesDirectoryPage } from "../src/pages/SalesDirectoryPage.js";
 import { Team001Page } from "../src/pages/Team001Page.js";
 import { Team001AbsModulePage } from "../src/pages/Team001AbsModulePage.js";
+import { Team002Page } from "../src/pages/Team002Page.js";
 import { siteConfig } from "../src/config/site.js";
 
 type PageMeta = {
@@ -97,6 +98,7 @@ async function build(){
       title:"Big Sky Salvage Sales Team 001 | Used Auto Parts",
       description:"Contact Big Sky Salvage Sales Team 001 for used auto parts, fitment support, quotes, and order assistance.",
       path:"/sales/team-001/",
+      robots:"noindex,follow",
       extraCss:["/team-page.css"]
     }
   );
@@ -112,6 +114,18 @@ async function build(){
     }
   );
 
+  await writePage(
+    "/sales/team-002/",
+    renderToStaticMarkup(<Team002Page/>),
+    {
+      title:"Used Auto Parts Quote | Big Sky Salvage Sales Team 002",
+      description:"Request a used auto parts quote from Big Sky Salvage Sales Team 002. Submit year, make, model, part, and VIN when available.",
+      path:"/sales/team-002/",
+      robots:"noindex,follow",
+      extraCss:["/team-page.css"]
+    }
+  );
+
   await cp("public/styles.css","dist/styles.css");
   await cp("public/team-search.css","dist/team-search.css");
   await cp("public/team-page.css","dist/team-page.css");
@@ -120,6 +134,7 @@ async function build(){
   console.log("Built Page 2: /sales/");
   console.log("Built Page 3: /sales/team-001/");
   console.log("Built Page 4: /sales/team-001/abs-module/");
+  console.log("Built Page 5: /sales/team-002/");
 }
 
 build().catch((error)=>{console.error(error);process.exit(1);});
