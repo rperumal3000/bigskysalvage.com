@@ -1,32 +1,33 @@
 import React from "react";
 import { salesTeams } from "../config/salesTeams.js";
+import { SiteHeader } from "../ui/SiteHeader.js";
+import { SiteFooter } from "../ui/SiteFooter.js";
+import { PageHero } from "../ui/PageHero.js";
 
 const team = salesTeams.find((item) => item.id === "team-003")!;
 const tel = (phone:string) => `tel:+1${phone.replace(/\D/g,"")}`;
 
 export function Team003Page(){
   return <>
-    <header className="site-header">
-      <div className="container header-inner">
-        <a className="brand" href="/" aria-label="Big Sky Salvage home"><span className="brand-mark">BS</span><span className="brand-copy"><strong>BIG SKY SALVAGE</strong><span>USED AUTO PARTS</span></span></a>
-        <nav className="desktop-nav" aria-label="Primary"><a href="/">Home</a><a href="/sales/">Sales Teams</a><a href="/contact/">Contact</a></nav>
-        <div className="header-actions"><a className="btn btn-primary" href={tel(team.tollFree)}>Call Team 003</a></div>
-      </div>
-    </header>
+    <SiteHeader
+      nav={[
+        {label:"Home",href:"/"},
+        {label:"Sales Teams",href:"/sales/"},
+        {label:"Contact",href:"/contact/"}
+      ]}
+      primaryCta={{label:"Call Team 003",href:tel(team.tollFree)}}
+    />
 
     <main>
-      <section className="directory-hero">
-        <div className="container directory-hero-inner">
-          <span className="eyebrow">Big Sky Salvage • Sales Team 003</span>
-          <h1>Contact Sales Team 003</h1>
-          <p>This page helps existing and returning Big Sky Salvage customers identify and reach Sales Team 003 directly.</p>
-          <div className="hero-actions">
-            <a className="btn btn-primary btn-large" href={tel(team.tollFree)}>Call {team.tollFree}</a>
-            <a className="btn btn-light btn-large" href="/sales/">Find Another Sales Team</a>
-          </div>
-          <div className="directory-notice"><strong>Team toll-free number</strong><span>Call {team.tollFree} and enter your representative's extension when prompted.</span></div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Big Sky Salvage • Sales Team 003"
+        title="Contact Sales Team 003"
+        description="This page helps existing and returning Big Sky Salvage customers identify and reach Sales Team 003 directly."
+        primaryCta={{label:`Call ${team.tollFree}`,href:tel(team.tollFree)}}
+        secondaryCta={{label:"Find Another Sales Team",href:"/sales/"}}
+      >
+        <div className="directory-notice"><strong>Team toll-free number</strong><span>Call {team.tollFree} and enter your representative's extension when prompted.</span></div>
+      </PageHero>
 
       <section className="section">
         <div className="container narrow">
@@ -57,6 +58,6 @@ export function Team003Page(){
       </section>
     </main>
 
-    <footer className="site-footer"><div className="container"><div className="footer-grid"><div><span className="footer-brand">Big Sky Salvage LLC</span><p>Used auto parts support and nationwide customer service.</p></div><div><strong>Sales Team 003</strong><a href={tel(team.tollFree)}>{team.tollFree}</a></div><div><strong>Customer Support</strong><a href="/sales/">Find Your Sales Team</a><a href="/contact/">Contact</a></div><div><strong>Policies</strong><a href="/warranty-terms-and-conditions/">Warranty & Terms</a><a href="/shipping-policy/">Shipping Policy</a><a href="/privacy-policy/">Privacy Policy</a></div></div><div className="footer-bottom"><span>© Big Sky Salvage LLC</span><span>Sales Team 003 customer contact page</span></div></div></footer>
+    <SiteFooter />
   </>;
 }
