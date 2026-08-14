@@ -6,6 +6,7 @@ import { SalesDirectoryPage } from "../src/pages/SalesDirectoryPage.js";
 import { Team001Page } from "../src/pages/Team001Page.js";
 import { Team001AbsModulePage } from "../src/pages/Team001AbsModulePage.js";
 import { Team002Page } from "../src/pages/Team002Page.js";
+import { Team003Page } from "../src/pages/Team003Page.js";
 import { siteConfig } from "../src/config/site.js";
 
 type PageMeta = {
@@ -71,60 +72,12 @@ async function writePage(path:string, body:string, meta:PageMeta){
 async function build(){
   await mkdir("dist",{recursive:true});
 
-  await writePage(
-    "/",
-    renderToStaticMarkup(<HomePage/>),
-    {
-      title:"Big Sky Salvage LLC | Used Auto Parts Nationwide",
-      description:"Request used engines, transmissions, ABS modules and other OEM used auto parts from Big Sky Salvage with fitment support and nationwide shipping options.",
-      path:"/"
-    }
-  );
-
-  await writePage(
-    "/sales/",
-    renderToStaticMarkup(<SalesDirectoryPage/>),
-    {
-      title:"Find Your Big Sky Salvage Sales Team",
-      description:"Search Big Sky Salvage sales teams and representatives by team number, name, extension, toll-free number, or direct local number.",
-      path:"/sales/"
-    }
-  );
-
-  await writePage(
-    "/sales/team-001/",
-    renderToStaticMarkup(<Team001Page/>),
-    {
-      title:"Big Sky Salvage Sales Team 001 | Used Auto Parts",
-      description:"Contact Big Sky Salvage Sales Team 001 for used auto parts, fitment support, quotes, and order assistance.",
-      path:"/sales/team-001/",
-      robots:"noindex,follow",
-      extraCss:["/team-page.css"]
-    }
-  );
-
-  await writePage(
-    "/sales/team-001/abs-module/",
-    renderToStaticMarkup(<Team001AbsModulePage/>),
-    {
-      title:"Used ABS Module Quote | Big Sky Salvage Sales Team 001",
-      description:"Request a used OEM ABS module, ABS pump, or ABS assembly quote from Big Sky Salvage Sales Team 001 with VIN and fitment review available.",
-      path:"/sales/team-001/abs-module/",
-      robots:"noindex,follow"
-    }
-  );
-
-  await writePage(
-    "/sales/team-002/",
-    renderToStaticMarkup(<Team002Page/>),
-    {
-      title:"Used Auto Parts Quote | Big Sky Salvage Sales Team 002",
-      description:"Request a used auto parts quote from Big Sky Salvage Sales Team 002. Submit year, make, model, part, and VIN when available.",
-      path:"/sales/team-002/",
-      robots:"noindex,follow",
-      extraCss:["/team-page.css"]
-    }
-  );
+  await writePage("/",renderToStaticMarkup(<HomePage/>),{title:"Big Sky Salvage LLC | Used Auto Parts Nationwide",description:"Request used engines, transmissions, ABS modules and other OEM used auto parts from Big Sky Salvage with fitment support and nationwide shipping options.",path:"/"});
+  await writePage("/sales/",renderToStaticMarkup(<SalesDirectoryPage/>),{title:"Find Your Big Sky Salvage Sales Team",description:"Search Big Sky Salvage sales teams and representatives by team number, name, extension, toll-free number, or direct local number.",path:"/sales/"});
+  await writePage("/sales/team-001/",renderToStaticMarkup(<Team001Page/>),{title:"Big Sky Salvage Sales Team 001 | Used Auto Parts",description:"Contact Big Sky Salvage Sales Team 001 for used auto parts, fitment support, quotes, and order assistance.",path:"/sales/team-001/",robots:"noindex,follow",extraCss:["/team-page.css"]});
+  await writePage("/sales/team-001/abs-module/",renderToStaticMarkup(<Team001AbsModulePage/>),{title:"Used ABS Module Quote | Big Sky Salvage Sales Team 001",description:"Request a used OEM ABS module, ABS pump, or ABS assembly quote from Big Sky Salvage Sales Team 001 with VIN and fitment review available.",path:"/sales/team-001/abs-module/",robots:"noindex,follow"});
+  await writePage("/sales/team-002/",renderToStaticMarkup(<Team002Page/>),{title:"Used Auto Parts Quote | Big Sky Salvage Sales Team 002",description:"Request a used auto parts quote from Big Sky Salvage Sales Team 002. Submit year, make, model, part, and VIN when available.",path:"/sales/team-002/",robots:"noindex,follow",extraCss:["/team-page.css"]});
+  await writePage("/sales/team-003/",renderToStaticMarkup(<Team003Page/>),{title:"Contact Big Sky Salvage Sales Team 003",description:"Contact Big Sky Salvage Sales Team 003 or locate your representative by extension and direct local number.",path:"/sales/team-003/",robots:"noindex,follow",extraCss:["/team-page.css"]});
 
   await cp("public/styles.css","dist/styles.css");
   await cp("public/team-search.css","dist/team-search.css");
@@ -135,6 +88,7 @@ async function build(){
   console.log("Built Page 3: /sales/team-001/");
   console.log("Built Page 4: /sales/team-001/abs-module/");
   console.log("Built Page 5: /sales/team-002/");
+  console.log("Built Page 6: /sales/team-003/");
 }
 
 build().catch((error)=>{console.error(error);process.exit(1);});
