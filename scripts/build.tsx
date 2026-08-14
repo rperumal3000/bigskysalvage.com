@@ -4,6 +4,7 @@ import { mkdir, cp, writeFile } from "node:fs/promises";
 import { HomePage } from "../src/pages/HomePage.js";
 import { SalesDirectoryPage } from "../src/pages/SalesDirectoryPage.js";
 import { Team001Page } from "../src/pages/Team001Page.js";
+import { Team001AbsModulePage } from "../src/pages/Team001AbsModulePage.js";
 import { siteConfig } from "../src/config/site.js";
 
 type PageMeta = {
@@ -100,6 +101,17 @@ async function build(){
     }
   );
 
+  await writePage(
+    "/sales/team-001/abs-module/",
+    renderToStaticMarkup(<Team001AbsModulePage/>),
+    {
+      title:"Used ABS Module Quote | Big Sky Salvage Sales Team 001",
+      description:"Request a used OEM ABS module, ABS pump, or ABS assembly quote from Big Sky Salvage Sales Team 001 with VIN and fitment review available.",
+      path:"/sales/team-001/abs-module/",
+      robots:"noindex,follow"
+    }
+  );
+
   await cp("public/styles.css","dist/styles.css");
   await cp("public/team-search.css","dist/team-search.css");
   await cp("public/team-page.css","dist/team-page.css");
@@ -107,6 +119,7 @@ async function build(){
   console.log("Built Page 1: /");
   console.log("Built Page 2: /sales/");
   console.log("Built Page 3: /sales/team-001/");
+  console.log("Built Page 4: /sales/team-001/abs-module/");
 }
 
 build().catch((error)=>{console.error(error);process.exit(1);});
