@@ -1,18 +1,15 @@
 import React from "react";
 import { siteConfig } from "../config/site.js";
+import { SalesTeamSearch } from "../components/SalesTeamSearch.js";
 
 const navItems = [
   ["Used Engines", "/used-engines/"],
   ["Used Transmissions", "/used-transmissions/"],
   ["Used ABS Modules", "/used-abs-modules/"],
-  ["Find Your Sales Team", "/sales/"]
+  ["Find Your Sales Team", "#find-sales-team"]
 ] as const;
 
 export function HomePage() {
-  const phoneHref = siteConfig.corporatePhone
-    ? `tel:${siteConfig.corporatePhone.replace(/[^+\d]/g, "")}`
-    : "";
-
   return (
     <>
       <header className="site-header">
@@ -25,7 +22,7 @@ export function HomePage() {
             {navItems.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
           </nav>
           <div className="header-actions">
-            {phoneHref && <a className="btn btn-secondary" href={phoneHref}>Call Big Sky</a>}
+            <a className="btn btn-secondary" href="#find-sales-team">Find Your Sales Team</a>
             <a className="btn btn-primary" href="#quote">Request a Quote</a>
           </div>
         </div>
@@ -40,8 +37,7 @@ export function HomePage() {
               <p className="hero-lede">Request used engines, transmissions, ABS modules, and other OEM used auto parts with vehicle fitment support and nationwide shipping options.</p>
               <div className="hero-actions">
                 <a className="btn btn-primary btn-large" href="#quote">Request a Quote</a>
-                <a className="btn btn-light btn-large" href="/sales/">Find Your Sales Team</a>
-                {phoneHref && <a className="text-link" href={phoneHref}>Call Big Sky</a>}
+                <a className="btn btn-light btn-large" href="#find-sales-team">Find Your Sales Team</a>
               </div>
               <div className="trust-row" aria-label="Service highlights">
                 <span>VIN / fitment verification available</span>
@@ -54,7 +50,7 @@ export function HomePage() {
               <div className="quote-card-head">
                 <span className="eyebrow dark">Corporate Quote Request</span>
                 <h2>Tell us what you need</h2>
-                <p>New corporate website requests are routed by Big Sky rather than automatically assigned to Sales Team 1.</p>
+                <p>New requests submitted through the corporate website are routed by Big Sky rather than automatically assigned to Sales Team 1.</p>
               </div>
               <form id="corporate-lead-form" data-api-endpoint={siteConfig.leadApiEndpoint}>
                 <div className="form-grid two">
@@ -91,13 +87,15 @@ export function HomePage() {
           </div>
         </section>
 
-        <section className="section">
+        <SalesTeamSearch />
+
+        <section className="section soft">
           <div className="container split">
             <div>
               <span className="eyebrow dark">How Big Sky Works</span>
               <h2>One brand. Multiple accountable sales teams.</h2>
-              <p>Big Sky Salvage operates under one customer-facing brand while individual sales teams maintain their own contact information and sales attribution. If you already worked with a Big Sky sales team, use the sales-team directory to reconnect with the correct team.</p>
-              <a className="btn btn-secondary" href="/sales/">Find Your Sales Team</a>
+              <p>Big Sky Salvage operates under one customer-facing brand while individual sales teams maintain their own contact information and sales attribution. If you already worked with a Big Sky sales team, use the sales-team search above to reconnect with the correct team or representative.</p>
+              <a className="btn btn-secondary" href="#find-sales-team">Find Your Sales Team</a>
             </div>
             <ol className="steps">
               <li><span>01</span><div><strong>Share your vehicle</strong><p>Year, make, model, requested part, and VIN when available.</p></div></li>
@@ -107,12 +105,12 @@ export function HomePage() {
           </div>
         </section>
 
-        <section className="section soft">
+        <section className="section">
           <div className="container centered narrow">
             <span className="eyebrow dark">Big Sky Salvage</span>
             <h2>Built around the customer, not around one sales team.</h2>
             <p>The corporate website and Google Business Profile represent Big Sky Salvage as a whole. Team-specific Google Ads traffic is routed to dedicated Big Sky sales-team pages so customers can clearly identify who handled their request or order.</p>
-            <div className="cta-row"><a className="btn btn-primary" href="#quote">Request a Quote</a><a className="btn btn-secondary" href="/sales/">Sales Team Directory</a></div>
+            <div className="cta-row"><a className="btn btn-primary" href="#quote">Request a Quote</a><a className="btn btn-secondary" href="#find-sales-team">Find Your Sales Team</a></div>
           </div>
         </section>
       </main>
@@ -121,7 +119,7 @@ export function HomePage() {
         <div className="container footer-grid">
           <div><div className="footer-brand">BIG SKY SALVAGE</div><p>Used auto parts sourcing with fitment support and nationwide shipping options.</p></div>
           <div><strong>Parts</strong><a href="/used-engines/">Used Engines</a><a href="/used-transmissions/">Used Transmissions</a><a href="/used-abs-modules/">Used ABS Modules</a><a href="/used-parts/">Recently Sold / Used Parts</a></div>
-          <div><strong>Customer Support</strong><a href="/sales/">Find Your Sales Team</a><a href="/contact/">Contact</a><a href="/shipping-policy/">Shipping Policy</a><a href="/warranty-terms-and-conditions/">Warranty & Terms</a></div>
+          <div><strong>Customer Support</strong><a href="#find-sales-team">Find Your Sales Team</a><a href="/contact/">Contact</a><a href="/shipping-policy/">Shipping Policy</a><a href="/warranty-terms-and-conditions/">Warranty & Terms</a></div>
           <div><strong>Business</strong><span>{siteConfig.registeredAddress.street}</span><span>{siteConfig.registeredAddress.city}, {siteConfig.registeredAddress.state} {siteConfig.registeredAddress.postalCode}</span><a href="/privacy-policy/">Privacy Policy</a></div>
         </div>
         <div className="container footer-bottom"><span>© 2026 Big Sky Salvage LLC</span><span>Powered by My Safari Apps LLC</span></div>
