@@ -1,5 +1,5 @@
 import React from "react";
-import { siteConfig } from "../config/site.js";
+import { LeadForm } from "../components/LeadForm.js";
 import { salesTeams } from "../config/salesTeams.js";
 import { SiteHeader } from "../ui/SiteHeader.js";
 import { SiteFooter } from "../ui/SiteFooter.js";
@@ -45,35 +45,15 @@ export function Team002Page() {
               </div>
             </div>
 
-            <div className="quote-card team-002-quote" id="quote">
-              <div className="quote-card-head">
-                <span className="eyebrow dark">Team 002 Quote</span>
-                <h2>Get Your Free Quote</h2>
-                <p>Start with the basic vehicle and contact information. VIN can be added when available.</p>
-              </div>
-              <form data-lead-form data-api-endpoint={siteConfig.leadApiEndpoint}>
-                <div className="form-grid two">
-                  <label>Year<input name="year" inputMode="numeric" placeholder="2019" required /></label>
-                  <label>Make<input name="make" placeholder="Ford" required /></label>
-                </div>
-                <div className="form-grid two">
-                  <label>Model<input name="model" placeholder="F-150" required /></label>
-                  <label>Part needed<select name="part_type" required defaultValue=""><option value="" disabled>Select a part</option><option>Engine</option><option>Transmission</option><option>ABS Module</option><option>ABS Pump</option><option>ABS Assembly</option><option>Airbag</option><option>Axle Assembly</option><option>Steering Column</option><option>Driveshaft</option><option>Transfer Case</option><option>Other</option></select></label>
-                </div>
-                <label>VIN <span className="optional">Optional</span><input name="vin" placeholder="17-character VIN" maxLength={17} /></label>
-                <label>Name<input name="contact_name" autoComplete="name" required /></label>
-                <div className="form-grid two">
-                  <label>Phone<input name="contact_phone" type="tel" autoComplete="tel" required /></label>
-                  <label>Email<input name="contact_email" type="email" autoComplete="email" /></label>
-                </div>
-                <input type="hidden" name="source" value="google_ads_team_page" />
-                <input type="hidden" name="form_name" value="team_002_quote" />
-                <input type="hidden" name="form_type" value="quote_request" />
-                <input type="hidden" name="sales_team_id" value="team-002" />
-                <button className="btn btn-primary btn-submit" type="submit">Get My Free Quote</button>
-                <p className="form-note">By submitting, you agree that Big Sky Salvage may contact you about this request. Message and data rates may apply for SMS.</p>
-                <div className="form-status" data-form-status role="status" aria-live="polite"></div>
-              </form>
+            <div id="quote">
+              <LeadForm
+                salesTeamId="team-002"
+                source="google_ads_team_page"
+                formName="team_002_quote"
+                formType="quote_request"
+                heading="Get Your Free Quote"
+                subheading="Choose your vehicle and part to see market guidance, estimated availability, and part locations before submitting."
+              />
             </div>
           </div>
         </section>
