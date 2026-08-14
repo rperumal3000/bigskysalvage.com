@@ -11,6 +11,7 @@ import { UsedEnginesPage } from "../src/pages/UsedEnginesPage.js";
 import { UsedTransmissionsPage } from "../src/pages/UsedTransmissionsPage.js";
 import { UsedAbsModulesPage } from "../src/pages/UsedAbsModulesPage.js";
 import { UsedPartsPage } from "../src/pages/UsedPartsPage.js";
+import { AboutPage } from "../src/pages/AboutPage.js";
 import { siteConfig } from "../src/config/site.js";
 
 type PageMeta = { title:string; description:string; path:string; robots?:string; extraCss?:string[]; };
@@ -27,5 +28,6 @@ await writePage("/used-engines/",renderToStaticMarkup(<UsedEnginesPage/>),{title
 await writePage("/used-transmissions/",renderToStaticMarkup(<UsedTransmissionsPage/>),{title:"Used Transmissions for Sale | Big Sky Salvage",description:"Request a used OEM transmission quote for cars, trucks and SUVs from Big Sky Salvage. Submit year, make, model and VIN when available for fitment review.",path:"/used-transmissions/"});
 await writePage("/used-abs-modules/",renderToStaticMarkup(<UsedAbsModulesPage/>),{title:"Used ABS Modules, Pumps & Assemblies | Big Sky Salvage",description:"Request a used OEM ABS module, ABS pump or ABS assembly quote from Big Sky Salvage. Submit year, make, model and VIN when available for fitment review.",path:"/used-abs-modules/"});
 await writePage("/used-parts/",renderToStaticMarkup(<UsedPartsPage/>),{title:"Used Auto Parts by Vehicle & Part | Big Sky Salvage",description:"Browse Big Sky Salvage used auto parts by vehicle and part. Transaction-driven pages are published from qualifying factual sales data using canonical year, make, model and part URLs.",path:"/used-parts/"});
-await cp("public/styles.css","dist/styles.css");await cp("public/team-search.css","dist/team-search.css");await cp("public/team-page.css","dist/team-page.css");await cp("public/site.js","dist/site.js");console.log("Built Pages 1-10 including /used-parts/");}
+await writePage("/about/",renderToStaticMarkup(<AboutPage/>),{title:"About Big Sky Salvage LLC | Used Auto Parts",description:"Learn how Big Sky Salvage serves used auto parts customers through one company website and dedicated sales teams with direct customer support.",path:"/about/"});
+await cp("public/styles.css","dist/styles.css");await cp("public/team-search.css","dist/team-search.css");await cp("public/team-page.css","dist/team-page.css");await cp("public/site.js","dist/site.js");console.log("Built Pages 1-11 including /about/");}
 build().catch(error=>{console.error(error);process.exit(1);});
