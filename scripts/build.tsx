@@ -15,6 +15,7 @@ import { AboutPage } from "../src/pages/AboutPage.js";
 import { ContactPage } from "../src/pages/ContactPage.js";
 import { WarrantyTermsPage } from "../src/pages/WarrantyTermsPage.js";
 import { ShippingPolicyPage } from "../src/pages/ShippingPolicyPage.js";
+import { PrivacyPolicyPage } from "../src/pages/PrivacyPolicyPage.js";
 import { siteConfig } from "../src/config/site.js";
 
 type PageMeta = { title:string; description:string; path:string; robots?:string; extraCss?:string[]; };
@@ -35,5 +36,6 @@ await writePage("/about/",renderToStaticMarkup(<AboutPage/>),{title:"About Big S
 await writePage("/contact/",renderToStaticMarkup(<ContactPage/>),{title:"Contact Big Sky Salvage LLC | Customer & Sales Team Support",description:"Contact Big Sky Salvage, request a used auto part quote, or find your existing Big Sky sales team and representative.",path:"/contact/"});
 await writePage("/warranty-terms-and-conditions/",renderToStaticMarkup(<WarrantyTermsPage/>),{title:"Warranty & Terms | Big Sky Salvage LLC",description:"Warranty policy and terms and conditions for Big Sky Salvage LLC used auto parts orders, including engines and transmissions.",path:"/warranty-terms-and-conditions/"});
 await writePage("/shipping-policy/",renderToStaticMarkup(<ShippingPolicyPage/>),{title:"Shipping Policy | Big Sky Salvage LLC",description:"Shipping policy for Big Sky Salvage VIN-verified ABS modules, ABS pumps and ABS assemblies, including processing, carriers, tracking, charges and delivery inspection.",path:"/shipping-policy/"});
-await cp("public/styles.css","dist/styles.css");await cp("public/team-search.css","dist/team-search.css");await cp("public/team-page.css","dist/team-page.css");await cp("public/site.js","dist/site.js");console.log("Built Pages 1-14 including /shipping-policy/");}
+await writePage("/privacy-policy/",renderToStaticMarkup(<PrivacyPolicyPage/>),{title:"Privacy Policy & SMS Terms | Big Sky Salvage LLC",description:"Privacy Policy and SMS Terms of Service for Big Sky Salvage LLC, including information collection, use, sharing, cookies, customer choices and SMS communications.",path:"/privacy-policy/"});
+await cp("public/styles.css","dist/styles.css");await cp("public/team-search.css","dist/team-search.css");await cp("public/team-page.css","dist/team-page.css");await cp("public/site.js","dist/site.js");console.log("Built Pages 1-15 including /privacy-policy/");}
 build().catch(error=>{console.error(error);process.exit(1);});
