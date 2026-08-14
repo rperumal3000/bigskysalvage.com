@@ -40,18 +40,21 @@ Step 2: Contact
 
 The public site remains static HTML/CSS with minimal JavaScript. Native system fonts remain mandatory.
 
-## 3. Market price and availability panel
+## 3. Market price and estimated-availability panel
 
 Preserve the advanced result-panel UX. After Step 1, show:
 - Starting / Low Estimated Price
 - Market Price Range
-- Quantity Available
-- Nationwide Locations Available
+- Estimated Availability
 - Refresh Availability action
 
-Do not use "Yards Found" as the customer-facing label. Big Sky Salvage is a nationwide multi-warehouse / multi-location sourcing network. The preferred customer-facing label is **Nationwide Locations Available**. If the underlying data is specifically warehouse-level, **Warehouse Locations Available** may be used.
+The existing prototype behavior that generates an availability quantity for conversion/urgency is preserved, but the customer-facing label must be **Estimated Availability** so it is not presented as a verified real-time inventory count.
 
-Never fabricate availability, quantity, reviews, certifications, pricing, or performance claims.
+The old `Yards Found` metric is removed from the default Big Sky result panel. Big Sky is a nationwide multi-location / multi-warehouse sourcing operation, so a yard count is not the right customer-facing concept.
+
+If a location-count metric is ever reintroduced, the preferred label is **Part Locations Found**, but it should only be shown when the displayed number is backed by a defined availability model or verified sourcing data. The default launch UI should omit the location-count card entirely to reduce clutter and improve mobile conversion.
+
+The result panel should remain conversion-oriented and may use urgency messaging such as inventory changing quickly, while clearly distinguishing estimates from confirmed availability.
 
 ## 4. Initial pricing catalog table
 
@@ -100,12 +103,14 @@ Recommended behavior:
 Big Sky Salvage is modeled as a nationwide multi-location / multi-warehouse sourcing operation.
 
 Preferred public terms:
-- `Nationwide Locations Available`
-- `Warehouse Locations Available` when warehouse-level data is known
-- `Quantity Available`
+- `Estimated Availability` — default result-panel quantity label
 - `Availability` / `Refresh Availability`
+- `Part Locations Found` — optional only if a location-count metric is intentionally enabled
+- `Nationwide Sourcing` — descriptive brand/support wording where appropriate
 
-Avoid `Yards Found` in the new customer-facing UI.
+Do not use `Yards Found` in the new customer-facing UI.
+
+For the initial launch, omit a separate location-count card and keep the result panel focused on price range plus Estimated Availability.
 
 ## 7. Minimize database reads
 
@@ -118,7 +123,7 @@ Canonical approach:
 3. Store that dataset in browser memory and `sessionStorage` (or equivalent session cache).
 4. Subsequent field changes use the cached client-side dataset only.
 5. Do not re-read PostgreSQL for ordinary form changes.
-6. A new DB/API read occurs only when the cache is absent, expired, or its version is stale, or when the user explicitly requests a true live availability refresh.
+6. A new DB/API read occurs only when the cache is absent, expired, or its version is stale, or when the user explicitly requests a true availability refresh.
 
 Recommended response metadata:
 - `catalog_version`
@@ -130,13 +135,15 @@ The bootstrap endpoint itself should use an application/distributed cache (for e
 
 Static/versioned catalog payloads may also be served from Cloudflare/CDN where practical. PostgreSQL remains the system of record.
 
-## 8. Live availability versus cached market guidance
+## 8. Estimated availability versus confirmed availability
 
-Price ranges and the parts catalog are cacheable market guidance.
+The initial Big Sky result panel preserves the prototype's generated availability quantity as a conversion aid. It must be labeled **Estimated Availability**, not `Quantity Available`, `In Stock`, or another phrase that implies a verified live count.
 
-Actual current quantity/location availability is different. If displayed as factual current availability, it must come from a verified availability source. The `Refresh Availability` action may make a backend call for current data.
+Ordinary Year/Make/Model/Part changes calculate or display this estimate from the already-loaded client-side/bootstrap dataset and must not trigger additional PostgreSQL reads.
 
-If current inventory cannot be verified, use clearly labeled guidance such as `Estimated Availability` rather than presenting invented quantities.
+The explicit `Refresh Availability` action is separate. It may call the backend when Big Sky wants to perform a fresher sourcing/availability check. If that call returns verified inventory/location data, the UI may distinguish it as **Confirmed Availability** or another clearly factual label.
+
+Estimated and confirmed availability are separate states and must not be presented as the same thing.
 
 ## 9. Attribution and routing
 
