@@ -45,7 +45,7 @@ export const salesTeams: SalesTeam[] = [
     label: "Sales Team 003",
     tollFree: "(866) 992-7988",
     members: [
-      { name: "Steve Adams", extension: "101", directLocal: "(321) 465-7213" }
+      { name: "Steve Adams", extension: "101", directLocal: "(407) 610-1998" }
     ]
   }
 ];
